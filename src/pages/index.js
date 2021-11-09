@@ -1,48 +1,210 @@
 import * as React from "react";
 import { StaticImage } from "gatsby-plugin-image";
-
+import { Servises } from "./servises";
 // markup
 const IndexPage = () => {
+  const cartStyle =
+    "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
+  const cartImageStyle = "flex h-64 w-64 md:h-44 md:w-44 rounded-t-2xl mb-3";
+
   return (
-    <main className="font ">
-      <div className="flex flex-row h-auto w-full">
-        <div className=" w-2/4 ml-40 mt-14 ">
-          کلینیک دندان پزشکی دکتر آیدا عسکریان
-        </div>
-        <div className="flex flex-row  w-2/4 space-x-20 text-lg mr-40 mt-14 justify-end">
-          <div>تماس با ما</div>
-          <div>خدمات</div>
-          <div>خانه</div>
-        </div>
-      </div>
-      <div className="flex flex-row  h-auto w-full">
-        <div className="ml-24 mt-10">
-          <StaticImage
-            width="850"
-            height="550"
-            src="../images/doctor.png"
-            alt="A dinosaur"
-            // layout="constrained"
-          />
-        </div>
-        <div className=" flex absolute w-full h-auto justify-end">
-          <div className="flex flex-col w-1/2 mt-52 mr-52 text-right ">
-            <div className="text-2xl font-bold">کلینیکپوست و مو</div>
-            <div className="mt-24 text-base ">
-              {" "}
-              متخصص پوست مو و زیبایی متخصص پوست مو و زیبایی متخصص پوست مو و
-              زیبایی متخصص پوست مو و زیبایی متخصص پوست مو و زیبایی متخصص پوست مو
-              و زیبایی متخصص پوست مو و زیبایی متخصص پوست مو و زیبایی متخصص پوست
-              مو و زیبایی متخصص پوست مو و زیبایی{" "}
+    <main className="">
+      {/* صفحه معرفی دکتر */}
+      <div className="md:min-h-screen">
+        <div className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 ">
+          <div className="flex flex-row  h-auto w-full  ">
+            <div className="flex flex-row w-3/4 md:w-2/3  mt-8 ml-2 md:ml-20 2xl:ml-48 2xl:mt-11">
+              <div>کلینیک دندان پزشکی دکتر آیدا عسکریان </div>
+              <StaticImage
+                className="w-3 h-3 md:w-5 md:h-5 md:ml-3"
+                src="../images/icon.png"
+              />
             </div>
-            <div className="flex justify-end mt-14 ">
-              <button className=" flex text-base bg-blue-700 text-white w-20 h-8 rounded-xl justify-center text-center">
-                <div>بیشتر</div>
-              </button>
+            <div className=" flex justify-end bg-red-600 mt-8 w-1/3 h-5 md:hidden">
+              <StaticImage
+                className="w-5 h-5 md:w-5 md:h-5 md:ml-3"
+                src="../images/icon.png"
+              />
+            </div>
+
+            <div className=" flex-row justify-end mt-8 mr-20 w-2/4 space-x-20 2xl:mr-48 2xl:mt-11 hidden md:flex ">
+              <div>تماس با ما</div>
+              <div>خدمات</div>
+              <div>خانه</div>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col md:flex-row  h-auto w-full">
+          <div className="md:ml-10 mt-36 md:mt-20 2xl:ml-24 2xl:mt-28">
+            <StaticImage
+              width="850"
+              height="550"
+              src="../images/doctor.png"
+              alt="doctor"
+              // layout="constrained"
+            />
+          </div>
+          <div className=" flex md:absolute w-full h-auto md:justify-end">
+            <div className="flex flex-col w-full md:w-2/5 mt-10 md:mt-56 mr-7 md:mr-28 text-right 2xl:mr-56 2xl:mt-64">
+              <div className="text-base md:text-3xl font-bold">
+                {" "}
+                کلینیک پوست و مو
+              </div>
+              <div className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base ">
+                متخصص پوست مو و زیبایی داشتن پوست و موی سالم همواره یکی از دغدغه
+                های انسان می باشد. به همین علت با گذشت زمان اقدامات زیبایی و
+                درمانی مختلفی با هدف بهبود ظاهر پوست و مو روی کار آمده است. بهره
+                گیری از آن ها می تواند به شما در داشتن چهره ای زیباتر و در نتیجه
+                اعتماد به نفس بالاتر کمک کند
+              </div>
+              <div className="flex justify-end mt-6 md:mt-14 ">
+                <button className=" flex md:text-base bg-blue-600 text-white w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
+                  <div>بیشتر</div>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      {/* دکمه page-up */}
+      <div className="h-10 w-10 z-10  right-10 bottom-10 hidden md:fixed ">
+        <StaticImage
+          // className="h-10 w-10"
+          src="../images/icon.png"
+          alt="face1"
+        />
+      </div>
+      {/* صفحه خدمات و آدرس */}
+      {/* خدمات */}
+      <div className="flex flex-col h-auto w-full mt-12 md:mt-0 ">
+        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold  mb-3 md:mb-0 ">
+          خدمات
+        </div>
+        <div className="flex flex-col md:flex-row h-auto w-full bg-gray-100 mt-1 mb-5  justify-center items-center md:space-x-20">
+          <div className={cartStyle}>
+            <StaticImage
+              className={cartImageStyle}
+              src="../images/face1.jpg"
+              alt="face1"
+            />
+            <div className="flex justify-center items-center">
+              <div>درمان لک و جای جوش</div>
+            </div>
+          </div>
+
+          <div className={cartStyle}>
+            <StaticImage
+              className={cartImageStyle}
+              src="../images/face2.png"
+              alt="face2"
+            />
+            <div>میکرونیدلینگ</div>
+          </div>
+
+          <div className={cartStyle}>
+            <StaticImage
+              className={cartImageStyle}
+              src="../images/face3.jpg"
+              alt="face3"
+            />
+            <div>لایه برداری</div>
+          </div>
+
+          <div className={cartStyle}>
+            <StaticImage
+              className={cartImageStyle}
+              src="../images/face5.png"
+              alt="face4"
+            />
+            <div>فیلر مو</div>
+          </div>
+        </div>
+      </div>
+      {/* آدرس */}
+
+      <div className="flex flex-col h-auto w-full mt-8">
+        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold ">
+          آدرس
+        </div>
+        <div className="flex flex-col md:flex-row h-auto md:h-52 w-full mb-5  justify-center items-center md:space-x-20">
+          <div className="flex h-auto md:h-48 w-full md:w-1/2  md:ml-14 items-center justify-center">
+            <StaticImage
+              className="h-40 w-72 mt-6 mb-6 md:m-0  "
+              src="../images/map.png"
+              alt="face4"
+            />
+          </div>
+          <div className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-end justify-center">
+            <div className="flex flex-row mt-2">
+              <div>
+                {" "}
+                خیابان شیخ صدوق شمالی, ساختمان تک نگین طبقه دوم، واحد دوم
+              </div>
+              <StaticImage
+                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                src="../images/icon.png"
+              />
+            </div>
+            <div className="flex flex-row mt-2">
+              <div>تلفن: 09138898646</div>
+              <StaticImage
+                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                src="../images/icon.png"
+              />
+            </div>
+            <div className="flex flex-row mt-2">
+              <div>واتس آپ</div>
+              <StaticImage
+                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                src="../images/icon.png"
+              />
+            </div>
+            <div className="flex flex-row mt-2">
+              <div>اینستاگرام</div>
+              <StaticImage
+                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                src="../images/icon.png"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* صفحه محصولات */}
+      {/* <Servises /> */}
+
+      <div className="flex flex-col w-full h-auto mt-20">
+        {/* <div className="flex h-auto w-full justify-center items-center text-2xl font-bold mt-20 ">
+          درمان لک و جای جوش
+        </div> */}
+        <div className="flex flex-col md:flex-row w-full h-auto  items-center justify-center ">
+          <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
+            <StaticImage
+              className=" rounded-full"
+              width="400"
+              height="400"
+              src="../images/face1.jpg"
+              alt="A dinosaur"
+              // layout="constrained"
+            />
+          </div>
+          <div className="flex flex-col md:w-1/2  text-right justify-center items-end ml-6 md:mr-28 ">
+            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
+              درمان لک و جای جوش
+            </div>
+            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0">
+              پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست در
+              معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا، ذرات
+              گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را می‌بندند
+              و اجازه تنفس به پوست نمی‌دهند. بهترین راه برای رهایی از این مشکل
+              شستن و پاکسازی پوست است. پاکسازی پوست خودش شامل چند مرحله می‌شود
+              که عبارتند از: پاکسازی پوست از مواد آرایشی و چربی‌ها با میسلار
+              واتر یا شیر پاک کن و دستمال آرایشی و … شستن صورت با شوینده مناسب
+              نوع پوست استفاده از ماسک‌های پاکسازی پوست
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="h-40 w-full bg-gray-200 mt-20"></div>
     </main>
   );
 };
