@@ -4,7 +4,7 @@ module.exports = {
     title: "gatsby-doctor-website",
   },
   plugins: [
-    'gatsby-plugin-postcss',
+    "gatsby-plugin-postcss",
     "gatsby-plugin-image",
     {
       resolve: "gatsby-plugin-manifest",

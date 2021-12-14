@@ -1,5 +1,13 @@
 import * as React from "react";
 import { StaticImage } from "gatsby-plugin-image";
+import {
+  TileLayer,
+  Marker,
+  position,
+  Popup,
+  MapContainer,
+} from "react-leaflet";
+
 // markup
 const IndexPage = () => {
   const cartStyle =
@@ -8,20 +16,63 @@ const IndexPage = () => {
 
   return (
     <main className="">
+      {/* منو */}
+      <div className="fixed h-screen w-2/3 bg-white z-30 flex-row hidden">
+        <div className="flex flex-col h-screen w-full ">
+          <div className="flex  h-20 w-full justify-end">
+            <div className="flex  h-5 w-5 m-6 ">
+              <StaticImage className="w-5 h-5" src="../images/close_icon.png" />
+            </div>
+          </div>
+          <div className="flex flex-row h-20 w-full mr-6  text-base font-bold justify-start items-center">
+            <StaticImage className="w-16 h-16  " src="../images/logo.jpeg" />
+            <div className="flex flex-col h-20 w-auto mr-3 justify-center">
+              <div>دکتر آیدا عسکریان </div>
+              <div className="flex text-xs font-medium">
+                متخصص پوست مو و زیبایی
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col h-52 w-full pt-20">
+            <div className="flex flex-row h-12 w-full pr-12 items-center">
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/home_icon.png"
+              />
+              <div>خانه</div>
+            </div>
+            <div className="flex flex-row h-12 w-full pr-12 items-center">
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/medical_icon.png"
+              />
+              <div>خدمات</div>
+            </div>
+
+            <div className="flex flex-row h-12 w-full pr-12 items-center">
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/phone_icon.png"
+              />
+              <div>تماس با ما</div>
+            </div>
+          </div>
+        </div>
+      </div>
       {/* صفحه معرفی دکتر */}
       <div className="md:min-h-screen">
         <div className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 ">
           <div className="flex flex-row  h-auto w-full items-center ">
             <div className=" flex justify-start mr-6 mt-3 w-1/3 h-5 md:hidden">
               <StaticImage
-                className="w-5 h-5 md:w-5 md:h-5 md:ml-3"
-                src="../images/icon.png"
+                className="w-6 h-6 md:w-5 md:h-5 md:ml-3"
+                src="../images/burger_icon.png"
               />
             </div>
-            <div className="flex flex-row w-3/4 md:w-2/3 mt-3  ml-3 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
+            <div className="flex flex-row text-base w-3/4 md:w-2/3 mt-3  ml-5 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
               <StaticImage
-                className="w-3 h-3 md:w-5 md:h-5 md:ml-3 ml-1"
-                src="../images/icon.png"
+                className="w-5 h-5 md:w-5 md:h-5 md:ml-3 ml-1"
+                src="../images/logo.jpeg"
               />
               <div>کلینیک دکتر آیدا عسکریان </div>
             </div>
@@ -46,7 +97,6 @@ const IndexPage = () => {
           <div className=" flex md:absolute w-full h-auto md:justify-end">
             <div className="flex flex-col w-full md:w-2/5 mt-10 md:mt-56 mr-7 md:mr-28 text-right 2xl:mr-56 2xl:mt-64">
               <div className="text-base md:text-3xl font-bold">
-                {" "}
                 کلینیک پوست و مو
               </div>
               <div className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base text-justify">
@@ -56,11 +106,11 @@ const IndexPage = () => {
                 گیری از آن ها می تواند به شما در داشتن چهره ای زیباتر و در نتیجه
                 اعتماد به نفس بالاتر کمک کند
               </div>
-              <div className="flex justify-end mt-6 md:mt-14 ">
+              <a href="#SVC" className="flex justify-end mt-6 md:mt-14 ">
                 <button className=" flex md:text-base bg-blue-600 text-white ml-5 md:ml-0 w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
                   <div>بیشتر</div>
                 </button>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -76,7 +126,10 @@ const IndexPage = () => {
       {/* صفحه خدمات و آدرس */}
       {/* خدمات */}
       <div className="flex flex-col h-auto w-full mt-12 md:mt-0 ">
-        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold mt-3 md:mt-0  mb-3 md:mb-0 ">
+        <div
+          id="SVC"
+          className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold mt-3 md:mt-0  mb-3 md:mb-0 "
+        >
           خدمات
         </div>
         <div className="flex flex-col md:flex-row h-auto w-full bg-gray-100 mt-1 mb-5  justify-center items-center md:space-x-20">
@@ -91,14 +144,14 @@ const IndexPage = () => {
             </div>
           </a>
 
-          <div className={cartStyle}>
+          <a href="#SVC_MICRO" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face2.png"
               alt="face2"
             />
             <div>میکرونیدلینگ</div>
-          </div>
+          </a>
 
           <div className={cartStyle}>
             <StaticImage
@@ -125,19 +178,32 @@ const IndexPage = () => {
         <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold ">
           آدرس
         </div>
-        <div className="flex flex-col md:flex-row h-auto md:h-52 w-full mb-5  justify-center items-center md:space-x-20">
+        <div className="flex flex-col md:flex-row h-auto md:h-52 w-full  justify-center items-center md:space-x-20">
           <div className="flex h-auto md:h-48 w-full md:w-1/2  md:ml-14 items-center justify-center">
-            <StaticImage
-              className="h-40 w-72 mt-6 mb-6 md:m-0  "
-              src="../images/map.png"
-              alt="face4"
-            />
+            {typeof window !== "undefined" && (
+              <MapContainer
+                className="h-56 w-11/12"
+                center={[32.627831, 51.671395]}
+                zoom={14}
+                scrollWheelZoom={false}
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                <Marker position={[32.627831, 51.671395]}>
+                  <Popup>
+                    A pretty CSS3 popup. <br /> Easily customizable.
+                  </Popup>
+                </Marker>
+              </MapContainer>
+            )}
           </div>
           <div className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-start justify-center">
             <div className="flex flex-row mt-2 ml-5">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
-                src="../images/icon.png"
+                src="../images/location_icon.png"
               />
               <div>
                 خیابان شیخ صدوق شمالی, ساختمان تک نگین طبقه دوم، واحد دوم
@@ -146,63 +212,74 @@ const IndexPage = () => {
             <div className="flex flex-row mt-2">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
-                src="../images/icon.png"
+                src="../images/telephone_icon.png"
               />
-              <div>تلفن: 09138898646</div>
+              <div style={{ direction: "ltr" }} href="tel:03136642629">
+                031-36642629
+              </div>
             </div>
             <div className="flex flex-row mt-2">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
-                src="../images/icon.png"
+                src="../images/app_icon.png"
               />
-              <div>واتس آپ</div>
+              <a
+                style={{ direction: "ltr" }}
+                href="https://wa.me/+989377318095"
+              >
+                0937 731 8095
+              </a>
             </div>
             <div className="flex flex-row mt-2">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
-                src="../images/icon.png"
+                src="../images/instagram_icon.png"
               />
-              <div>اینستاگرام</div>
+              <a href="https://www.instagram.com/dr.aidaaskarian">
+                dr.aidaaskarian
+              </a>
             </div>
           </div>
         </div>
       </div>
       {/* صفحه محصولات */}
 
-      <div id="SVC_JUSH" className="flex flex-col w-full h-auto mt-20">
-        {/* <div className="flex h-auto w-full justify-center items-center text-2xl font-bold mt-20 ">
-          درمان لک و جای جوش
-        </div> */}
-        <div className="flex flex-col md:flex-row w-full h-auto  items-center justify-center ">
-          <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
-            <StaticImage
-              className=" rounded-full"
-              width="400"
-              height="400"
-              src="../images/face1.jpg"
-              alt="A dinosaur"
-              // layout="constrained"
-            />
-          </div>
-          <div className="flex flex-col md:w-1/2  text-right justify-center items-start ml-6 md:mr-28 ">
-            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0 ">
-              درمان لک و جای جوش
+      <div id="SVC_JUSH" className="flex w-full h-auto">
+        <div className="flex flex-col w-full h-auto mt-20">
+          {/* درمان لک و جای جوش */}
+          <div className="flex flex-col md:flex-row w-full h-auto  items-center justify-center ">
+            <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
+              <StaticImage
+                className=" rounded-full"
+                width="400"
+                height="400"
+                src="../images/face1.jpg"
+                alt="darman jush"
+              />
             </div>
-            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
-              پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست در
-              معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا، ذرات
-              گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را می‌بندند
-              و اجازه تنفس به پوست نمی‌دهند. بهترین راه برای رهایی از این مشکل
-              شستن و پاکسازی پوست است. پاکسازی پوست خودش شامل چند مرحله می‌شود
-              که عبارتند از: پاکسازی پوست از مواد آرایشی و چربی‌ها با میسلار
-              واتر یا شیر پاک کن و دستمال آرایشی و … شستن صورت با شوینده مناسب
-              نوع پوست استفاده از ماسک‌های پاکسازی پوست
+            <div className="flex flex-col md:w-1/2  text-right justify-center items-start ml-6 md:mr-28 ">
+              <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0 ">
+                درمان لک و جای جوش
+              </div>
+              <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
+                پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست
+                در معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا،
+                ذرات گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را
+                می‌بندند و اجازه تنفس به پوست نمی‌دهند. بهترین راه برای رهایی از
+                این مشکل شستن و پاکسازی پوست است. پاکسازی پوست خودش شامل چند
+                مرحله می‌شود که عبارتند از: پاکسازی پوست از مواد آرایشی و
+                چربی‌ها با میسلار واتر یا شیر پاک کن و دستمال آرایشی و … شستن
+                صورت با شوینده مناسب نوع پوست استفاده از ماسک‌های پاکسازی پوست
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="flex h-0.5  w-4/5 bg-gray-400 mx-auto items-center justify-center"></div>
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto items-center justify-center"></div>
 
+      <div id="SVC_MICRO" className="flex w-full h-auto">
+        {/* میکرونیدلینک */}
         <div className="flex flex-col md:flex-row w-full h-auto mt-16  items-center justify-center ">
           <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
             <StaticImage
@@ -211,15 +288,14 @@ const IndexPage = () => {
               height="400"
               src="../images/face2.png"
               alt="A dinosaur"
-              // layout="constrained"
             />
           </div>
           <div className="flex flex-col md:w-1/2 text-right justify-center items-start ml-6 md:mr-28 ">
             <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
               میکرونیدلینک
             </div>
-            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify ">
-              کی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
+            <div className="flex h-60 justify-center items-center mr-6 md:mr-0 text-justify ">
+              یکی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
               سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
               برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
               رفع مشکلات عمیق پوستی پیشنهاد می شود. میکرونیدلینگ را یکی از
@@ -229,7 +305,8 @@ const IndexPage = () => {
           </div>
         </div>
       </div>
-      <div className="h-40 w-full bg-gray-200 mt-20"></div>
+
+      <div className="h-20 w-full bg-gray-200 mt-20"></div>
     </main>
   );
 };
