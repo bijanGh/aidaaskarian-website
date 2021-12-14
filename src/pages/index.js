@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useState } from "react";
 import { StaticImage } from "gatsby-plugin-image";
 import {
   TileLayer,
@@ -10,17 +11,36 @@ import {
 
 // markup
 const IndexPage = () => {
+  const [toggle, setToggle] = useState(false);
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
   const cartImageStyle = "flex h-64 w-64 md:h-44 md:w-44 rounded-t-2xl mb-3";
 
   return (
-    <main className="">
+    <main
+      onClick={() => {
+        setToggle(false);
+      }}
+      className=""
+    >
       {/* منو */}
-      <div className="fixed h-screen w-2/3 bg-white z-30 flex-row hidden">
+      <div
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+        style={{ zIndex: 10001 }}
+        className={`fixed h-screen w-2/3 bg-white flex-row ${
+          toggle ? "" : "hidden"
+        }`}
+      >
         <div className="flex flex-col h-screen w-full ">
           <div className="flex  h-20 w-full justify-end">
-            <div className="flex  h-5 w-5 m-6 ">
+            <div
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex  h-5 w-5 m-6 "
+            >
               <StaticImage className="w-5 h-5" src="../images/close_icon.png" />
             </div>
           </div>
@@ -34,36 +54,63 @@ const IndexPage = () => {
             </div>
           </div>
           <div className="flex flex-col h-52 w-full pt-20">
-            <div className="flex flex-row h-12 w-full pr-12 items-center">
+            <a
+              href="#HOME"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row h-12 w-full pr-12 items-center"
+            >
               <StaticImage
                 className="w-4 h-4 ml-3"
                 src="../images/home_icon.png"
               />
               <div>خانه</div>
-            </div>
-            <div className="flex flex-row h-12 w-full pr-12 items-center">
+            </a>
+            <a
+              href="#SVC"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row h-12 w-full pr-12 items-center"
+            >
               <StaticImage
                 className="w-4 h-4 ml-3"
                 src="../images/medical_icon.png"
               />
               <div>خدمات</div>
-            </div>
+            </a>
 
-            <div className="flex flex-row h-12 w-full pr-12 items-center">
+            <a
+              href="#CONTACT"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row h-12 w-full pr-12 items-center"
+            >
               <StaticImage
                 className="w-4 h-4 ml-3"
                 src="../images/phone_icon.png"
               />
               <div>تماس با ما</div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
       {/* صفحه معرفی دکتر */}
-      <div className="md:min-h-screen">
-        <div className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 ">
+      <div id="HOME" className="md:min-h-screen">
+        <div
+          style={{ zIndex: 10001 }}
+          className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
+        >
           <div className="flex flex-row  h-auto w-full items-center ">
-            <div className=" flex justify-start mr-6 mt-3 w-1/3 h-5 md:hidden">
+            <div
+              onClick={(e) => {
+                e.stopPropagation();
+                setToggle((state) => !state);
+              }}
+              className=" flex justify-start mr-6 mt-3 w-1/3 h-5 md:hidden"
+            >
               <StaticImage
                 className="w-6 h-6 md:w-5 md:h-5 md:ml-3"
                 src="../images/burger_icon.png"
@@ -174,7 +221,7 @@ const IndexPage = () => {
       </div>
       {/* آدرس */}
 
-      <div className="flex flex-col h-auto w-full mt-8">
+      <div id="CONTACT" className="flex flex-col h-auto w-full mt-8">
         <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold ">
           آدرس
         </div>
@@ -235,8 +282,11 @@ const IndexPage = () => {
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
                 src="../images/instagram_icon.png"
               />
-              <a href="https://www.instagram.com/dr.aidaaskarian">
-                dr.aidaaskarian
+              <a
+                style={{ direction: "ltr" }}
+                href="https://www.instagram.com/dr.aidaaskarian"
+              >
+                @dr.aidaaskarian
               </a>
             </div>
           </div>
