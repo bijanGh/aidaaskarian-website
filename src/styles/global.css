@@ -9,5 +9,13 @@
 
 body {
   font-family: IRANSans;
+}
+@media screen and (max-width: 900px) {
+  body {
+    direction: rtl;
+  }
+}
+
+p {
   direction: rtl;
 }

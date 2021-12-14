@@ -12,6 +12,20 @@ import {
 // markup
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
+  if ("onhashchange" in window) {
+    var hashHandler = function () {
+      var hash = window.location.hash.substring(1);
+      if (!hash) return;
+
+      var offset = 100;
+      var sel = document.getElementById(hash);
+      var currentOffset = sel.offsetTop;
+
+      window.scroll(0, currentOffset - offset);
+    };
+    window.addEventListener("hashchange", hashHandler, false);
+    window.addEventListener("load", hashHandler, false);
+  }
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
   const cartImageStyle = "flex h-64 w-64 md:h-44 md:w-44 rounded-t-2xl mb-3";
@@ -31,7 +45,7 @@ const IndexPage = () => {
         style={{
           zIndex: 10001,
         }}
-        className={`transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
+        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
           toggle ? "w-2/3" : "w-0"
         }`}
       >
@@ -119,18 +133,18 @@ const IndexPage = () => {
                 src="../images/burger_icon.png"
               />
             </div>
-            <div className="flex flex-row text-base w-3/4 md:w-2/3 mt-3  ml-5 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
+            <p className="flex flex-row text-base w-3/4 md:w-2/3 mt-3  ml-5 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
               <StaticImage
                 className="w-5 h-5 md:w-5 md:h-5 md:ml-3 ml-1"
                 src="../images/logo.jpeg"
               />
               <div>کلینیک دکتر آیدا عسکریان </div>
-            </div>
+            </p>
 
             <div className=" flex-row justify-end mt-8 mr-20 w-2/4 space-x-20 2xl:mr-48 2xl:mt-11 hidden md:flex ">
-              <div>تماس با ما</div>
-              <div>خدمات</div>
-              <div>خانه</div>
+              <a href="#CONTACT">تماس با ما</a>
+              <a href="#SVC">خدمات</a>
+              <a href="#HOME">خانه</a>
             </div>
           </div>
         </div>
@@ -149,13 +163,13 @@ const IndexPage = () => {
               <div className="text-base md:text-3xl font-bold">
                 کلینیک پوست و مو
               </div>
-              <div className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base text-justify">
+              <p className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base text-justify">
                 متخصص پوست مو و زیبایی داشتن پوست و موی سالم همواره یکی از دغدغه
                 های انسان می باشد. به همین علت با گذشت زمان اقدامات زیبایی و
                 درمانی مختلفی با هدف بهبود ظاهر پوست و مو روی کار آمده است. بهره
                 گیری از آن ها می تواند به شما در داشتن چهره ای زیباتر و در نتیجه
                 اعتماد به نفس بالاتر کمک کند
-              </div>
+              </p>
               <a href="#SVC" className="flex justify-end mt-6 md:mt-14 ">
                 <button className=" flex md:text-base bg-blue-600 text-white ml-5 md:ml-0 w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
                   <div>بیشتر</div>
@@ -225,11 +239,11 @@ const IndexPage = () => {
       {/* آدرس */}
 
       <div id="CONTACT" className="flex flex-col h-auto w-full mt-8">
-        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold ">
+        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl md:mb-10 font-bold ">
           آدرس
         </div>
         <div className="flex flex-col md:flex-row h-auto md:h-52 w-full  justify-center items-center md:space-x-20">
-          <div className="flex h-auto md:h-48 w-full md:w-1/2  md:ml-14 items-center justify-center">
+          <div className="flex h-auto md:h-48 w-full mt-6 mb-6 md:w-1/2  md:ml-14 items-center justify-center">
             {typeof window !== "undefined" && (
               <MapContainer
                 className="h-56 w-11/12"
@@ -249,7 +263,7 @@ const IndexPage = () => {
               </MapContainer>
             )}
           </div>
-          <div className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-start justify-center">
+          <p className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-start justify-center">
             <div className="flex flex-row mt-2 ml-5">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
@@ -292,7 +306,7 @@ const IndexPage = () => {
                 @dr.aidaaskarian
               </a>
             </div>
-          </div>
+          </p>
         </div>
       </div>
       {/* صفحه محصولات */}
@@ -314,7 +328,7 @@ const IndexPage = () => {
               <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0 ">
                 درمان لک و جای جوش
               </div>
-              <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
+              <p className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
                 پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست
                 در معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا،
                 ذرات گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را
@@ -323,13 +337,13 @@ const IndexPage = () => {
                 مرحله می‌شود که عبارتند از: پاکسازی پوست از مواد آرایشی و
                 چربی‌ها با میسلار واتر یا شیر پاک کن و دستمال آرایشی و … شستن
                 صورت با شوینده مناسب نوع پوست استفاده از ماسک‌های پاکسازی پوست
-              </div>
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto items-center justify-center"></div>
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto items-center justify-center md:mt-6"></div>
 
       <div id="SVC_MICRO" className="flex w-full h-auto">
         {/* میکرونیدلینک */}
@@ -347,19 +361,17 @@ const IndexPage = () => {
             <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
               میکرونیدلینک
             </div>
-            <div className="flex h-60 justify-center items-center mr-6 md:mr-0 text-justify ">
+            <p className="flex h-60 justify-center items-center mr-6 md:mr-0 text-justify ">
               یکی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
               سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
               برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
               رفع مشکلات عمیق پوستی پیشنهاد می شود. میکرونیدلینگ را یکی از
               موثرترین روش ها برای از بین بردن جای جوش، اسکار و لک های پوستی می
               دانند.
-            </div>
+            </p>
           </div>
         </div>
       </div>
-
-      <div className="h-20 w-full bg-gray-200 mt-20"></div>
     </main>
   );
 };
