@@ -170,7 +170,7 @@ const IndexPage = () => {
         </div>
       </div>
       {/* صفحه محصولات */}
-      {/* <Servises /> */}
+      <Servises />
 
       <div className="flex flex-col w-full h-auto mt-20">
         {/* <div className="flex h-auto w-full justify-center items-center text-2xl font-bold mt-20 ">
