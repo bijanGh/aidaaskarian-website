@@ -1,6 +1,5 @@
 import * as React from "react";
 import { StaticImage } from "gatsby-plugin-image";
-import { Servises } from "./servises";
 // markup
 const IndexPage = () => {
   const cartStyle =
@@ -12,19 +11,19 @@ const IndexPage = () => {
       {/* صفحه معرفی دکتر */}
       <div className="md:min-h-screen">
         <div className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 ">
-          <div className="flex flex-row  h-auto w-full  ">
-            <div className="flex flex-row w-3/4 md:w-2/3  mt-8 ml-2 md:ml-20 2xl:ml-48 2xl:mt-11">
-              <div>کلینیک دندان پزشکی دکتر آیدا عسکریان </div>
-              <StaticImage
-                className="w-3 h-3 md:w-5 md:h-5 md:ml-3"
-                src="../images/icon.png"
-              />
-            </div>
-            <div className=" flex justify-end bg-red-600 mt-8 w-1/3 h-5 md:hidden">
+          <div className="flex flex-row  h-auto w-full items-center ">
+            <div className=" flex justify-start mr-6 mt-3 w-1/3 h-5 md:hidden">
               <StaticImage
                 className="w-5 h-5 md:w-5 md:h-5 md:ml-3"
                 src="../images/icon.png"
               />
+            </div>
+            <div className="flex flex-row w-3/4 md:w-2/3 mt-3  ml-3 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
+              <StaticImage
+                className="w-3 h-3 md:w-5 md:h-5 md:ml-3 ml-1"
+                src="../images/icon.png"
+              />
+              <div>کلینیک دکتر آیدا عسکریان </div>
             </div>
 
             <div className=" flex-row justify-end mt-8 mr-20 w-2/4 space-x-20 2xl:mr-48 2xl:mt-11 hidden md:flex ">
@@ -35,7 +34,7 @@ const IndexPage = () => {
           </div>
         </div>
         <div className="flex flex-col md:flex-row  h-auto w-full">
-          <div className="md:ml-10 mt-36 md:mt-20 2xl:ml-24 2xl:mt-28">
+          <div className="md:ml-10 mt-32 md:mt-20 2xl:ml-24 2xl:mt-28">
             <StaticImage
               width="850"
               height="550"
@@ -50,7 +49,7 @@ const IndexPage = () => {
                 {" "}
                 کلینیک پوست و مو
               </div>
-              <div className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base ">
+              <div className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base text-justify">
                 متخصص پوست مو و زیبایی داشتن پوست و موی سالم همواره یکی از دغدغه
                 های انسان می باشد. به همین علت با گذشت زمان اقدامات زیبایی و
                 درمانی مختلفی با هدف بهبود ظاهر پوست و مو روی کار آمده است. بهره
@@ -58,7 +57,7 @@ const IndexPage = () => {
                 اعتماد به نفس بالاتر کمک کند
               </div>
               <div className="flex justify-end mt-6 md:mt-14 ">
-                <button className=" flex md:text-base bg-blue-600 text-white w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
+                <button className=" flex md:text-base bg-blue-600 text-white ml-5 md:ml-0 w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
                   <div>بیشتر</div>
                 </button>
               </div>
@@ -77,11 +76,11 @@ const IndexPage = () => {
       {/* صفحه خدمات و آدرس */}
       {/* خدمات */}
       <div className="flex flex-col h-auto w-full mt-12 md:mt-0 ">
-        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold  mb-3 md:mb-0 ">
+        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold mt-3 md:mt-0  mb-3 md:mb-0 ">
           خدمات
         </div>
         <div className="flex flex-col md:flex-row h-auto w-full bg-gray-100 mt-1 mb-5  justify-center items-center md:space-x-20">
-          <div className={cartStyle}>
+          <a href="#SVC_JUSH" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face1.jpg"
@@ -90,7 +89,7 @@ const IndexPage = () => {
             <div className="flex justify-center items-center">
               <div>درمان لک و جای جوش</div>
             </div>
-          </div>
+          </a>
 
           <div className={cartStyle}>
             <StaticImage
@@ -134,45 +133,43 @@ const IndexPage = () => {
               alt="face4"
             />
           </div>
-          <div className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-end justify-center">
-            <div className="flex flex-row mt-2">
+          <div className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-start justify-center">
+            <div className="flex flex-row mt-2 ml-5">
+              <StaticImage
+                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                src="../images/icon.png"
+              />
               <div>
-                {" "}
                 خیابان شیخ صدوق شمالی, ساختمان تک نگین طبقه دوم، واحد دوم
               </div>
+            </div>
+            <div className="flex flex-row mt-2">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
                 src="../images/icon.png"
               />
-            </div>
-            <div className="flex flex-row mt-2">
               <div>تلفن: 09138898646</div>
+            </div>
+            <div className="flex flex-row mt-2">
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
                 src="../images/icon.png"
               />
-            </div>
-            <div className="flex flex-row mt-2">
               <div>واتس آپ</div>
-              <StaticImage
-                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
-                src="../images/icon.png"
-              />
             </div>
             <div className="flex flex-row mt-2">
-              <div>اینستاگرام</div>
               <StaticImage
                 className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
                 src="../images/icon.png"
               />
+              <div>اینستاگرام</div>
             </div>
           </div>
         </div>
       </div>
       {/* صفحه محصولات */}
-      <Servises />
 
-      <div className="flex flex-col w-full h-auto mt-20">
+      <div id="SVC_JUSH" className="flex flex-col w-full h-auto mt-20">
         {/* <div className="flex h-auto w-full justify-center items-center text-2xl font-bold mt-20 ">
           درمان لک و جای جوش
         </div> */}
@@ -187,11 +184,11 @@ const IndexPage = () => {
               // layout="constrained"
             />
           </div>
-          <div className="flex flex-col md:w-1/2  text-right justify-center items-end ml-6 md:mr-28 ">
-            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
+          <div className="flex flex-col md:w-1/2  text-right justify-center items-start ml-6 md:mr-28 ">
+            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0 ">
               درمان لک و جای جوش
             </div>
-            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0">
+            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
               پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست در
               معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا، ذرات
               گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را می‌بندند
@@ -200,6 +197,34 @@ const IndexPage = () => {
               که عبارتند از: پاکسازی پوست از مواد آرایشی و چربی‌ها با میسلار
               واتر یا شیر پاک کن و دستمال آرایشی و … شستن صورت با شوینده مناسب
               نوع پوست استفاده از ماسک‌های پاکسازی پوست
+            </div>
+          </div>
+        </div>
+
+        <div className="flex h-0.5  w-4/5 bg-gray-400 mx-auto items-center justify-center"></div>
+
+        <div className="flex flex-col md:flex-row w-full h-auto mt-16  items-center justify-center ">
+          <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
+            <StaticImage
+              className=" rounded-full"
+              width="400"
+              height="400"
+              src="../images/face2.png"
+              alt="A dinosaur"
+              // layout="constrained"
+            />
+          </div>
+          <div className="flex flex-col md:w-1/2 text-right justify-center items-start ml-6 md:mr-28 ">
+            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
+              میکرونیدلینک
+            </div>
+            <div className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify ">
+              کی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
+              سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
+              برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
+              رفع مشکلات عمیق پوستی پیشنهاد می شود. میکرونیدلینگ را یکی از
+              موثرترین روش ها برای از بین بردن جای جوش، اسکار و لک های پوستی می
+              دانند.
             </div>
           </div>
         </div>
