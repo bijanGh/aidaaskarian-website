@@ -28,9 +28,11 @@ const IndexPage = () => {
         onClick={(e) => {
           e.stopPropagation();
         }}
-        style={{ zIndex: 10001 }}
-        className={`fixed h-screen w-2/3 bg-white flex-row ${
-          toggle ? "" : "hidden"
+        style={{
+          zIndex: 10001,
+        }}
+        className={`transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
+          toggle ? "w-2/3" : "w-0"
         }`}
       >
         <div className="flex flex-col h-screen w-full ">
@@ -67,6 +69,7 @@ const IndexPage = () => {
               />
               <div>خانه</div>
             </a>
+            <div className="w-2/3 h-0.5 bg-gray-300 mr-12"></div>
             <a
               href="#SVC"
               onClick={() => {
@@ -80,7 +83,7 @@ const IndexPage = () => {
               />
               <div>خدمات</div>
             </a>
-
+            <div className="w-2/3 h-0.5 bg-gray-300 mr-12"></div>
             <a
               href="#CONTACT"
               onClick={() => {
