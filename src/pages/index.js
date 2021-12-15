@@ -184,13 +184,13 @@ const IndexPage = () => {
               className="flex justify-start w-1/3 h-5 mt-3 mr-6 md:hidden"
             >
               <StaticImage
-                className="w-6 h-6 md:w-5 md:h-5 md:ml-3"
+                className="w-6 h-6"
                 src="../images/burger_icon.png"
               />
             </div>
-            <p className="flex flex-row justify-end w-3/4 mt-3 ml-5 text-base md:w-2/3 md:ml-20 2xl:ml-48 2xl:mt-11">
+            <p className="flex flex-row justify-end items-center w-3/4 mt-3 ml-5 text-base md:w-2/3 md:ml-20 2xl:ml-48 2xl:mt-11">
               <StaticImage
-                className="w-5 h-5 ml-1 md:w-5 md:h-5 md:ml-3"
+                className="w-5 h-5 ml-1 md:w-12 md:h-12 md:ml-3"
                 src="../images/logo.jpeg"
               />
               <div>کلینیک دکتر آیدا عسکریان </div>
