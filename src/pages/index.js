@@ -1,30 +1,28 @@
 import * as React from "react";
 import { useState } from "react";
 import { StaticImage } from "gatsby-plugin-image";
-import {
-  TileLayer,
-  Marker,
-  position,
-  Popup,
-  MapContainer,
-} from "react-leaflet";
 
+const leaflet = typeof window !== `undefined` ? require("react-leaflet") : null
+// Check if window is defined (so if in the browser or in node.js).
+const isBrowser = typeof window !== "undefined"
 // markup
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
-  if ("onhashchange" in window) {
-    var hashHandler = function () {
-      var hash = window.location.hash.substring(1);
-      if (!hash) return;
+  if (isBrowser) {
+    if ("onhashchange" in window) {
+      var hashHandler = function () {
+        var hash = window.location.hash.substring(1);
+        if (!hash) return;
 
-      var offset = 100;
-      var sel = document.getElementById(hash);
-      var currentOffset = sel.offsetTop;
+        var offset = 100;
+        var sel = document.getElementById(hash);
+        var currentOffset = sel.offsetTop;
 
-      window.scroll(0, currentOffset - offset);
-    };
-    window.addEventListener("hashchange", hashHandler, false);
-    window.addEventListener("load", hashHandler, false);
+        window.scroll(0, currentOffset - offset);
+      };
+      window.addEventListener("hashchange", hashHandler, false);
+      window.addEventListener("load", hashHandler, false);
+    }
   }
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
@@ -45,37 +43,36 @@ const IndexPage = () => {
         style={{
           zIndex: 10001,
         }}
-        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
-          toggle ? "w-2/3" : "w-0"
-        }`}
+        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${toggle ? "w-2/3" : "w-0"
+          }`}
       >
-        <div className="flex flex-col h-screen w-full ">
-          <div className="flex  h-20 w-full justify-end">
+        <div className="flex flex-col w-full h-screen ">
+          <div className="flex justify-end w-full h-20">
             <div
               onClick={() => {
                 setToggle(false);
               }}
-              className="flex  h-5 w-5 m-6 "
+              className="flex w-5 h-5 m-6 "
             >
               <StaticImage className="w-5 h-5" src="../images/close_icon.png" />
             </div>
           </div>
-          <div className="flex flex-row h-20 w-full mr-6  text-base font-bold justify-start items-center">
-            <StaticImage className="w-16 h-16  " src="../images/logo.jpeg" />
-            <div className="flex flex-col h-20 w-auto mr-3 justify-center">
+          <div className="flex flex-row items-center justify-start w-full h-20 mr-6 text-base font-bold">
+            <StaticImage className="w-16 h-16 " src="../images/logo.jpeg" />
+            <div className="flex flex-col justify-center w-auto h-20 mr-3">
               <div>دکتر آیدا عسکریان </div>
               <div className="flex text-xs font-medium">
                 متخصص پوست مو و زیبایی
               </div>
             </div>
           </div>
-          <div className="flex flex-col h-52 w-full pt-20">
+          <div className="flex flex-col w-full pt-20 h-52">
             <a
               href="#HOME"
               onClick={() => {
                 setToggle(false);
               }}
-              className="flex flex-row h-12 w-full pr-12 items-center"
+              className="flex flex-row items-center w-full h-12 pr-12"
             >
               <StaticImage
                 className="w-4 h-4 ml-3"
@@ -89,7 +86,7 @@ const IndexPage = () => {
               onClick={() => {
                 setToggle(false);
               }}
-              className="flex flex-row h-12 w-full pr-12 items-center"
+              className="flex flex-row items-center w-full h-12 pr-12"
             >
               <StaticImage
                 className="w-4 h-4 ml-3"
@@ -103,7 +100,7 @@ const IndexPage = () => {
               onClick={() => {
                 setToggle(false);
               }}
-              className="flex flex-row h-12 w-full pr-12 items-center"
+              className="flex flex-row items-center w-full h-12 pr-12"
             >
               <StaticImage
                 className="w-4 h-4 ml-3"
@@ -118,52 +115,52 @@ const IndexPage = () => {
       <div id="HOME" className="md:min-h-screen">
         <div
           style={{ zIndex: 10001 }}
-          className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
+          className="fixed z-10 w-full h-12 text-xs bg-white md:h-20 md:text-base 2xl:h-24 "
         >
-          <div className="flex flex-row  h-auto w-full items-center ">
+          <div className="flex flex-row items-center w-full h-auto ">
             <div
               onClick={(e) => {
                 e.stopPropagation();
                 setToggle((state) => !state);
               }}
-              className=" flex justify-start mr-6 mt-3 w-1/3 h-5 md:hidden"
+              className="flex justify-start w-1/3 h-5 mt-3 mr-6 md:hidden"
             >
               <StaticImage
                 className="w-6 h-6 md:w-5 md:h-5 md:ml-3"
                 src="../images/burger_icon.png"
               />
             </div>
-            <p className="flex flex-row text-base w-3/4 md:w-2/3 mt-3  ml-5 md:ml-20 2xl:ml-48 2xl:mt-11 justify-end">
+            <p className="flex flex-row justify-end w-3/4 mt-3 ml-5 text-base md:w-2/3 md:ml-20 2xl:ml-48 2xl:mt-11">
               <StaticImage
-                className="w-5 h-5 md:w-5 md:h-5 md:ml-3 ml-1"
+                className="w-5 h-5 ml-1 md:w-5 md:h-5 md:ml-3"
                 src="../images/logo.jpeg"
               />
               <div>کلینیک دکتر آیدا عسکریان </div>
             </p>
 
-            <div className=" flex-row justify-end mt-8 mr-20 w-2/4 space-x-20 2xl:mr-48 2xl:mt-11 hidden md:flex ">
+            <div className="flex-row justify-end hidden w-2/4 mt-8 mr-20 space-x-20 2xl:mr-48 2xl:mt-11 md:flex">
               <a href="#CONTACT">تماس با ما</a>
               <a href="#SVC">خدمات</a>
               <a href="#HOME">خانه</a>
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row  h-auto w-full">
-          <div className="md:ml-10 mt-32 md:mt-20 2xl:ml-24 2xl:mt-28">
+        <div className="flex flex-col w-full h-auto md:flex-row">
+          <div className="mt-32 md:ml-10 md:mt-20 2xl:ml-24 2xl:mt-28">
             <StaticImage
               width="850"
               height="550"
               src="../images/doctor.png"
               alt="doctor"
-              // layout="constrained"
+            // layout="constrained"
             />
           </div>
-          <div className=" flex md:absolute w-full h-auto md:justify-end">
-            <div className="flex flex-col w-full md:w-2/5 mt-10 md:mt-56 mr-7 md:mr-28 text-right 2xl:mr-56 2xl:mt-64">
-              <div className="text-base md:text-3xl font-bold">
+          <div className="flex w-full h-auto md:absolute md:justify-end">
+            <div className="flex flex-col w-full mt-10 text-right md:w-2/5 md:mt-56 mr-7 md:mr-28 2xl:mr-56 2xl:mt-64">
+              <div className="text-base font-bold md:text-3xl">
                 کلینیک پوست و مو
               </div>
-              <p className="ml-5 md:ml-0 mt-5 md:mt-28 text-sm md:text-base text-justify">
+              <p className="mt-5 ml-5 text-sm text-justify md:ml-0 md:mt-28 md:text-base">
                 متخصص پوست مو و زیبایی داشتن پوست و موی سالم همواره یکی از دغدغه
                 های انسان می باشد. به همین علت با گذشت زمان اقدامات زیبایی و
                 درمانی مختلفی با هدف بهبود ظاهر پوست و مو روی کار آمده است. بهره
@@ -171,7 +168,7 @@ const IndexPage = () => {
                 اعتماد به نفس بالاتر کمک کند
               </p>
               <a href="#SVC" className="flex justify-end mt-6 md:mt-14 ">
-                <button className=" flex md:text-base bg-blue-600 text-white ml-5 md:ml-0 w-20 md:w-20 h-7 md:h-8 rounded-xl justify-center items-center">
+                <button className="flex items-center justify-center w-20 ml-5 text-white bg-blue-600 md:text-base md:ml-0 md:w-20 h-7 md:h-8 rounded-xl">
                   <div>بیشتر</div>
                 </button>
               </a>
@@ -180,30 +177,30 @@ const IndexPage = () => {
         </div>
       </div>
       {/* دکمه page-up */}
-      <div className="h-10 w-10 z-10  right-10 bottom-10 hidden md:fixed ">
+      <div className="z-10 hidden w-10 h-10 right-10 bottom-10 md:fixed ">
         <StaticImage
-          // className="h-10 w-10"
+          // className="w-10 h-10"
           src="../images/icon.png"
           alt="face1"
         />
       </div>
       {/* صفحه خدمات و آدرس */}
       {/* خدمات */}
-      <div className="flex flex-col h-auto w-full mt-12 md:mt-0 ">
+      <div className="flex flex-col w-full h-auto mt-12 md:mt-0 ">
         <div
           id="SVC"
-          className="flex h-auto w-full justify-center items-center text-base md:text-2xl font-bold mt-3 md:mt-0  mb-3 md:mb-0 "
+          className="flex items-center justify-center w-full h-auto mt-3 mb-3 text-base font-bold md:text-2xl md:mt-0 md:mb-0 "
         >
           خدمات
         </div>
-        <div className="flex flex-col md:flex-row h-auto w-full bg-gray-100 mt-1 mb-5  justify-center items-center md:space-x-20">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-1 mb-5 bg-gray-100 md:flex-row md:space-x-20">
           <a href="#SVC_JUSH" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face1.jpg"
               alt="face1"
             />
-            <div className="flex justify-center items-center">
+            <div className="flex items-center justify-center">
               <div>درمان لک و جای جوش</div>
             </div>
           </a>
@@ -238,35 +235,36 @@ const IndexPage = () => {
       </div>
       {/* آدرس */}
 
-      <div id="CONTACT" className="flex flex-col h-auto w-full mt-8">
-        <div className="flex h-auto w-full justify-center items-center text-base md:text-2xl md:mb-10 font-bold ">
+      <div id="CONTACT" className="flex flex-col w-full h-auto mt-8">
+        <div className="flex items-center justify-center w-full h-auto text-base font-bold md:text-2xl md:mb-10 ">
           آدرس
         </div>
-        <div className="flex flex-col md:flex-row h-auto md:h-52 w-full  justify-center items-center md:space-x-20">
-          <div className="flex h-auto md:h-48 w-full mt-6 mb-6 md:w-1/2  md:ml-14 items-center justify-center">
-            {typeof window !== "undefined" && (
-              <MapContainer
-                className="h-56 w-11/12"
-                center={[32.627831, 51.671395]}
-                zoom={14}
-                scrollWheelZoom={false}
-              >
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <Marker position={[32.627831, 51.671395]}>
-                  <Popup>
-                    A pretty CSS3 popup. <br /> Easily customizable.
-                  </Popup>
-                </Marker>
-              </MapContainer>
-            )}
+        <div className="flex flex-col items-center justify-center w-full h-auto md:flex-row md:h-52 md:space-x-20">
+          <div className="flex items-center justify-center w-full h-auto mt-6 mb-6 md:h-48 md:w-1/2 md:ml-14">
+            {isBrowser ?
+              (
+                <leaflet.MapContainer
+                  className="w-11/12 h-56"
+                  center={[32.627831, 51.671395]}
+                  zoom={14}
+                  scrollWheelZoom={false}
+                >
+                  <leaflet.TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  />
+                  <leaflet.Marker position={[32.627831, 51.671395]}>
+                    <leaflet.Popup>
+                      Clinic is <br /> Here.
+                    </leaflet.Popup>
+                  </leaflet.Marker>
+                </leaflet.MapContainer>
+              ) : ''}
           </div>
-          <p className="flex flex-col h-auto md:h-48 w-full md:w-1/2  mb-5 text-right items-start justify-center">
+          <p className="flex flex-col items-start justify-center w-full h-auto mb-5 text-right md:h-48 md:w-1/2">
             <div className="flex flex-row mt-2 ml-5">
               <StaticImage
-                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/location_icon.png"
               />
               <div>
@@ -275,7 +273,7 @@ const IndexPage = () => {
             </div>
             <div className="flex flex-row mt-2">
               <StaticImage
-                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/telephone_icon.png"
               />
               <div style={{ direction: "ltr" }} href="tel:03136642629">
@@ -284,7 +282,7 @@ const IndexPage = () => {
             </div>
             <div className="flex flex-row mt-2">
               <StaticImage
-                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/app_icon.png"
               />
               <a
@@ -296,7 +294,7 @@ const IndexPage = () => {
             </div>
             <div className="flex flex-row mt-2">
               <StaticImage
-                className="h-6 w-6  ml-3 md:ml-5 mr-5 md:mr-36 "
+                className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/instagram_icon.png"
               />
               <a
@@ -314,21 +312,21 @@ const IndexPage = () => {
       <div id="SVC_JUSH" className="flex w-full h-auto">
         <div className="flex flex-col w-full h-auto mt-20">
           {/* درمان لک و جای جوش */}
-          <div className="flex flex-col md:flex-row w-full h-auto  items-center justify-center ">
-            <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
+          <div className="flex flex-col items-center justify-center w-full h-auto md:flex-row ">
+            <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
               <StaticImage
-                className=" rounded-full"
+                className="rounded-full "
                 width="400"
                 height="400"
                 src="../images/face1.jpg"
                 alt="darman jush"
               />
             </div>
-            <div className="flex flex-col md:w-1/2  text-right justify-center items-start ml-6 md:mr-28 ">
-              <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0 ">
+            <div className="flex flex-col items-start justify-center ml-6 text-right md:w-1/2 md:mr-28 ">
+              <div className="flex mt-6 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
                 درمان لک و جای جوش
               </div>
-              <p className="flex  h-72 justify-center items-center mr-6 md:mr-0 text-justify">
+              <p className="flex items-center justify-center mr-6 text-justify h-72 md:mr-0">
                 پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست
                 در معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا،
                 ذرات گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را
@@ -347,21 +345,21 @@ const IndexPage = () => {
 
       <div id="SVC_MICRO" className="flex w-full h-auto">
         {/* میکرونیدلینک */}
-        <div className="flex flex-col md:flex-row w-full h-auto mt-16  items-center justify-center ">
-          <div className="flex w-4/5 md:w-1/2 h-auto items-center justify-center">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
-              className=" rounded-full"
+              className="rounded-full "
               width="400"
               height="400"
               src="../images/face2.png"
               alt="A dinosaur"
             />
           </div>
-          <div className="flex flex-col md:w-1/2 text-right justify-center items-start ml-6 md:mr-28 ">
-            <div className="flex font-bold  text-base md:text-2xl mr-10 mt-6 md:mt-0">
+          <div className="flex flex-col items-start justify-center ml-6 text-right md:w-1/2 md:mr-28 ">
+            <div className="flex mt-6 mr-10 text-base font-bold md:text-2xl md:mt-0">
               میکرونیدلینک
             </div>
-            <p className="flex h-60 justify-center items-center mr-6 md:mr-0 text-justify ">
+            <p className="flex items-center justify-center mr-6 text-justify h-60 md:mr-0 ">
               یکی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
               سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
               برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
