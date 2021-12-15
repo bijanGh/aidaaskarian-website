@@ -1,31 +1,23 @@
 import * as React from "react";
 import { useState } from "react";
 import { StaticImage } from "gatsby-plugin-image";
-import {
-  TileLayer,
-  Marker,
-  position,
-  Popup,
-  MapContainer,
-} from "react-leaflet";
+import { TileLayer, Marker, Popup, MapContainer } from "react-leaflet";
 
 // markup
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
-  if ("onhashchange" in window) {
-    var hashHandler = function () {
-      var hash = window.location.hash.substring(1);
-      if (!hash) return;
 
-      var offset = 100;
-      var sel = document.getElementById(hash);
-      var currentOffset = sel.offsetTop;
+  var prevScrollpos = window.pageYOffset;
+  window.onscroll = function () {
+    var currentScrollPos = window.pageYOffset;
+    if (prevScrollpos > currentScrollPos) {
+      document.getElementById("NAVBAR").style.height = "3rem";
+    } else {
+      document.getElementById("NAVBAR").style.height = "0px";
+    }
+    prevScrollpos = currentScrollPos;
+  };
 
-      window.scroll(0, currentOffset - offset);
-    };
-    window.addEventListener("hashchange", hashHandler, false);
-    window.addEventListener("load", hashHandler, false);
-  }
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
   const cartImageStyle = "flex h-64 w-64 md:h-44 md:w-44 rounded-t-2xl mb-3";
@@ -45,7 +37,7 @@ const IndexPage = () => {
         style={{
           zIndex: 10001,
         }}
-        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
+        className={`md:hidden transition-all overflow-hidden fixed h-screen bg-white flex-row shadow-2xl ${
           toggle ? "w-2/3" : "w-0"
         }`}
       >
@@ -116,9 +108,11 @@ const IndexPage = () => {
       </div>
       {/* صفحه معرفی دکتر */}
       <div id="HOME" className="md:min-h-screen">
+        {/* NAVBAR */}
         <div
+          id="NAVBAR"
           style={{ zIndex: 10001 }}
-          className="fixed h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
+          className="fixed overflow-hidden transition-all h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
         >
           <div className="flex flex-row  h-auto w-full items-center ">
             <div
