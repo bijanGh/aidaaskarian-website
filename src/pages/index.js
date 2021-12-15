@@ -60,7 +60,6 @@ useEffect(() => {
               }}
               className="flex w-5 h-5 m-6 "
             >
-              <StaticImage className="w-5 h-5" src="../images/close_icon.png" />
             </div>
           </div>
           <div className="flex flex-row items-center justify-start w-full h-20 mr-6 text-base font-bold">
