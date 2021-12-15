@@ -15,7 +15,11 @@ body {
     direction: rtl;
   }
 }
-
+@media screen and (min-width: 900px) {
+  #SVC_PHILLER {
+    direction: rtl;
+  }
+}
 p {
   direction: rtl;
 }

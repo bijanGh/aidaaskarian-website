@@ -9,12 +9,16 @@ const isBrowser = typeof window !== "undefined";
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
 
-  var prevScrollpos = window.pageYOffset;
   if (isBrowser) {
+    var prevScrollpos = window.pageYOffset;
     window.onscroll = function () {
       var currentScrollPos = window.pageYOffset;
       if (prevScrollpos > currentScrollPos) {
-        document.getElementById("NAVBAR").style.height = "3rem";
+        if (document.documentElement.clientWidth > 900) {
+          document.getElementById("NAVBAR").style.height = "5rem";
+        } else {
+          document.getElementById("NAVBAR").style.height = "3rem";
+        }
       } else {
         document.getElementById("NAVBAR").style.height = "0px";
       }
@@ -65,7 +69,7 @@ const IndexPage = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col w-full pt-20 h-52">
+          <div className="flex flex-col w-full pt-20 h-auto">
             <a
               href="#HOME"
               onClick={() => {
@@ -81,20 +85,6 @@ const IndexPage = () => {
             </a>
             <div className="w-2/3 h-0.5 bg-gray-300 mr-12"></div>
             <a
-              href="#SVC"
-              onClick={() => {
-                setToggle(false);
-              }}
-              className="flex flex-row items-center w-full h-12 pr-12"
-            >
-              <StaticImage
-                className="w-4 h-4 ml-3"
-                src="../images/medical_icon.png"
-              />
-              <div>خدمات</div>
-            </a>
-            <div className="w-2/3 h-0.5 bg-gray-300 mr-12"></div>
-            <a
               href="#CONTACT"
               onClick={() => {
                 setToggle(false);
@@ -107,6 +97,73 @@ const IndexPage = () => {
               />
               <div>تماس با ما</div>
             </a>
+            <div className="w-2/3 h-0.5 bg-gray-300 mr-12"></div>
+
+            <a
+              href="#SVC"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-12"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/medical_icon.png"
+              />
+              <div>خدمات</div>
+            </a>
+            <a
+              href="#SVC_MICRO"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/medicine_icon.png"
+              />
+              <div>میکرونیدلینگ</div>
+            </a>
+            <a
+              href="#SVC_JUSH"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/medical2_icon.png"
+              />
+              <div>درمان لک و جوش</div>
+            </a>
+            <a
+              href="#SVC_PEEL"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/science_icon.png"
+              />
+              <div>لایه برداری</div>
+            </a>
+            <a
+              href="#SVC_FILLER"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/injection_icon.png"
+              />
+              <div>فیلر مو</div>
+            </a>
           </div>
         </div>
       </div>
@@ -116,7 +173,7 @@ const IndexPage = () => {
         <div
           id="NAVBAR"
           style={{ zIndex: 10001 }}
-          className="fixed overflow-hidden transition-all h-12 md:h-20 w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
+          className="fixed overflow-hidden transition-all  w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
         >
           <div className="flex flex-row items-center w-full h-auto ">
             <div
@@ -215,23 +272,23 @@ const IndexPage = () => {
             <div>میکرونیدلینگ</div>
           </a>
 
-          <div className={cartStyle}>
+          <a href="#SVC_PEEL" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face3.jpg"
               alt="face3"
             />
             <div>لایه برداری</div>
-          </div>
+          </a>
 
-          <div className={cartStyle}>
+          <a href="#SVC_FILLER" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face5.png"
               alt="face4"
             />
             <div>فیلر مو</div>
-          </div>
+          </a>
         </div>
       </div>
       {/* آدرس */}
@@ -310,10 +367,9 @@ const IndexPage = () => {
         </div>
       </div>
       {/* صفحه محصولات */}
-
+      {/* درمان لک و جای جوش */}
       <div id="SVC_JUSH" className="flex w-full h-auto">
         <div className="flex flex-col w-full h-auto mt-20">
-          {/* درمان لک و جای جوش */}
           <div className="flex flex-col items-center justify-center w-full h-auto md:flex-row ">
             <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
               <StaticImage
@@ -324,11 +380,11 @@ const IndexPage = () => {
                 alt="darman jush"
               />
             </div>
-            <div className="flex flex-col items-start justify-center ml-6 text-right md:w-1/2 md:mr-28 ">
-              <div className="flex mt-6 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
+            <p className="flex flex-col items-start justify-center ml-6 text-right md:w-1/2 md:mr-28 ">
+              <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
                 درمان لک و جای جوش
               </div>
-              <p className="flex items-center justify-center mr-6 text-justify h-72 md:mr-0">
+              <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0">
                 پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست
                 در معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا،
                 ذرات گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را
@@ -338,15 +394,46 @@ const IndexPage = () => {
                 چربی‌ها با میسلار واتر یا شیر پاک کن و دستمال آرایشی و … شستن
                 صورت با شوینده مناسب نوع پوست استفاده از ماسک‌های پاکسازی پوست
               </p>
-            </div>
+            </p>
           </div>
         </div>
       </div>
-
-      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto items-center justify-center md:mt-6"></div>
-
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* فیلر مو */}
+      <div id="SVC_FILLER" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full "
+              width="400"
+              height="400"
+              src="../images/face5.png"
+              alt="A dinosaur"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-end ml-6 text-right md:w-1/2 md:mr-0 md:ml-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
+              فیلر مو
+            </div>
+            <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0 ">
+              ماده فیلر توسط یک سرنگ با سوزن بسیار ریز به پوست سر تزریق می شود.
+              بلافاصله پس از وارد شدن فیلر به زیر پوست مواد داخل آن آزاد و فعال
+              می شوند و در مدت زمان کوتاهی سلول های پوست و مو را تقویت می کنند.
+              این روش از مرگ سلولی جلوگیری می کند و سلامت ناحیه تزریق شده را
+              تضمین می کند. به همین علت ریزش غیرطبیعی موها قطع و درمان می شود.
+              فیلر موجب سلامت و شادابی موها می گردد. با احیای سلول های پوست سر
+              گردش خون بهبود می یابد. بهبود گردش خون مواد لازم برای تغذیه
+              فولیکول ها را تامین می کند. در نتیجه فولیکول ها تحریک شده و سرعت
+              رشد آن ها افزایش می یابد.
+            </p>
+          </div>
+        </div>
+      </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* میکرونیدلینک */}
       <div id="SVC_MICRO" className="flex w-full h-auto">
-        {/* میکرونیدلینک */}
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
@@ -357,11 +444,11 @@ const IndexPage = () => {
               alt="A dinosaur"
             />
           </div>
-          <div className="flex flex-col items-start justify-center ml-6 text-right md:w-1/2 md:mr-28 ">
-            <div className="flex mt-6 mr-10 text-base font-bold md:text-2xl md:mt-0">
+          <p className="flex flex-col  ml-6  md:w-1/2 md:mr-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
               میکرونیدلینک
             </div>
-            <p className="flex items-center justify-center mr-6 text-justify h-60 md:mr-0 ">
+            <p className="flex items-center justify-center mr-6 t text-justify h-auto md:mr-0 ">
               یکی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
               سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
               برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
@@ -369,9 +456,41 @@ const IndexPage = () => {
               موثرترین روش ها برای از بین بردن جای جوش، اسکار و لک های پوستی می
               دانند.
             </p>
+          </p>
+        </div>
+      </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* لایه برداری */}
+      <div id="SVC_PEEL" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full "
+              width="400"
+              height="400"
+              src="../images/face3.jpg"
+              alt="A dinosaur"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-end ml-6 text-right md:w-1/2 md:mr-0 md:ml-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
+              لایه برداری
+            </div>
+            <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0 ">
+              لایه برداری پوست به فرآیندی گفته می‌شود که در آن سلول‌های مرده از
+              سطح پوست برداشته می‌شوند. به طور کلی این کار به صورت فیزیکی یا
+              شیمیایی انجام می‌شود. در روش‌های فیزیکی خانگی (مثل اسکراب‌ها) یا
+              کلینیکی (مثل میکرودرم ابریژن) با شیوه‌های خاصی سطح پوست را ماساژ
+              می‌دهیم تا سلول‌های مرده به شکل سایشی از روی پوست کنده شوند. در
+              روش شیمیایی، به کمک لایه بردارهای شیمیایی اتصال سلول‌های مرده به
+              پوست را شل می‌کنیم تا از سطح پوست جدا شوند.
+            </p>
           </div>
         </div>
       </div>
+      {/* footer */}
+      <div className="flex w-full h-12"></div>
     </main>
   );
 };
