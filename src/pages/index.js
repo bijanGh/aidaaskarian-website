@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState } from "react";
+import { useState ,useEffect} from "react";
 import { StaticImage } from "gatsby-plugin-image";
 
 const leaflet = typeof window !== `undefined` ? require("react-leaflet") : null;
@@ -8,23 +8,26 @@ const isBrowser = typeof window !== "undefined";
 // markup
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
-
+useEffect(() => {
   if (isBrowser) {
     var prevScrollpos = window.pageYOffset;
     window.onscroll = function () {
       var currentScrollPos = window.pageYOffset;
       if (prevScrollpos > currentScrollPos) {
         if (document.documentElement.clientWidth > 900) {
-          document.getElementById("NAVBAR").style.height = "5rem";
+          document.getElementById("NAV_BAR").style.height = "auto";
         } else {
-          document.getElementById("NAVBAR").style.height = "3rem";
+          document.getElementById("NAV_BAR").style.height = "3rem";
         }
       } else {
-        document.getElementById("NAVBAR").style.height = "0px";
+        document.getElementById("NAV_BAR").style.height = "0px";
       }
       prevScrollpos = currentScrollPos;
     };
   }
+  return () => {
+  }
+}, [])
 
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
@@ -69,7 +72,7 @@ const IndexPage = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col w-full pt-20 h-auto">
+          <div className="flex flex-col w-full h-auto pt-20">
             <a
               href="#HOME"
               onClick={() => {
@@ -169,11 +172,11 @@ const IndexPage = () => {
       </div>
       {/* صفحه معرفی دکتر */}
       <div id="HOME" className="md:min-h-screen">
-        {/* NAVBAR */}
+        {/* NAV_BAR */}
         <div
-          id="NAVBAR"
+          id="NAV_BAR"
           style={{ zIndex: 10001 }}
-          className="fixed overflow-hidden transition-all  w-full text-xs md:text-base bg-white z-10 2xl:h-24 "
+          className="fixed z-10 w-full overflow-hidden text-xs transition-all bg-white md:text-base "
         >
           <div className="flex flex-row items-center w-full h-auto ">
             <div
@@ -188,7 +191,7 @@ const IndexPage = () => {
                 src="../images/burger_icon.png"
               />
             </div>
-            <p className="flex flex-row justify-end items-center w-3/4 mt-3 ml-5 text-base md:w-2/3 md:ml-20 2xl:ml-48 2xl:mt-11">
+            <p className="flex flex-row items-center justify-end w-3/4 mt-3 ml-5 text-base md:w-2/3 md:ml-20 ">
               <StaticImage
                 className="w-5 h-5 ml-1 md:w-12 md:h-12 md:ml-3"
                 src="../images/logo.jpeg"
@@ -196,11 +199,11 @@ const IndexPage = () => {
               <div>کلینیک دکتر آیدا عسکریان </div>
             </p>
 
-            <div className="flex-row justify-end hidden w-2/4 mt-8 mr-20 space-x-20 2xl:mr-48 2xl:mt-11 md:flex">
+            <section className="bigNav">
               <a href="#CONTACT">تماس با ما</a>
               <a href="#SVC">خدمات</a>
               <a href="#HOME">خانه</a>
-            </div>
+            </section>
           </div>
         </div>
         <div className="flex flex-col w-full h-auto md:flex-row">
@@ -384,7 +387,7 @@ const IndexPage = () => {
               <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
                 درمان لک و جای جوش
               </div>
-              <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0">
+              <p className="flex items-center justify-center h-auto mr-6 text-justify md:mr-0">
                 پاکسازی پوست مهم ترین مرحله یک روتین پوستی است. در طول روز پوست
                 در معرض آلودگی‌های بسیاری قرار می‌گیرد مانند آلودگی محیط، هوا،
                 ذرات گرد و غبار و مواد آرایشی و … این آلودگی‌ها منافذ پوست را
@@ -416,7 +419,7 @@ const IndexPage = () => {
             <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
               فیلر مو
             </div>
-            <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0 ">
+            <p className="flex items-center justify-center h-auto mr-6 text-justify md:mr-0 ">
               ماده فیلر توسط یک سرنگ با سوزن بسیار ریز به پوست سر تزریق می شود.
               بلافاصله پس از وارد شدن فیلر به زیر پوست مواد داخل آن آزاد و فعال
               می شوند و در مدت زمان کوتاهی سلول های پوست و مو را تقویت می کنند.
@@ -444,11 +447,11 @@ const IndexPage = () => {
               alt="A dinosaur"
             />
           </div>
-          <p className="flex flex-col  ml-6  md:w-1/2 md:mr-28 ">
+          <p className="flex flex-col ml-6 md:w-1/2 md:mr-28 ">
             <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
               میکرونیدلینک
             </div>
-            <p className="flex items-center justify-center mr-6 t text-justify h-auto md:mr-0 ">
+            <p className="flex items-center justify-center h-auto mr-6 text-justify t md:mr-0 ">
               یکی دیگر از روش های جوانسازی پوست میکرونیدلینک است. در این روش نیز
               سوزن هایی با ظرافت وارد لایه های پوستی شده و سلول های کلاژن ساز را
               برای ساخت پوست جدید تحریک می کند. این روش مقداری تهاجمی است و برای
@@ -477,7 +480,7 @@ const IndexPage = () => {
             <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
               لایه برداری
             </div>
-            <p className="flex items-center justify-center mr-6 text-justify h-auto md:mr-0 ">
+            <p className="flex items-center justify-center h-auto mr-6 text-justify md:mr-0 ">
               لایه برداری پوست به فرآیندی گفته می‌شود که در آن سلول‌های مرده از
               سطح پوست برداشته می‌شوند. به طور کلی این کار به صورت فیزیکی یا
               شیمیایی انجام می‌شود. در روش‌های فیزیکی خانگی (مثل اسکراب‌ها) یا

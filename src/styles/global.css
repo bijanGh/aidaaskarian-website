@@ -20,7 +20,18 @@ body {
   #SVC_PEEL {
     direction: rtl;
   }
+  .bigNav{
+  display:flex !important;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 60%;
+  height: 100%;
+}
 }
 p {
   direction: rtl;
+}
+
+.bigNav{
+  display:none;
 }
