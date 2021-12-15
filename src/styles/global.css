@@ -16,7 +16,8 @@ body {
   }
 }
 @media screen and (min-width: 900px) {
-  #SVC_PHILLER {
+  #SVC_FILLER,
+  #SVC_PEEL {
     direction: rtl;
   }
 }
