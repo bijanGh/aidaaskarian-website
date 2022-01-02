@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState ,useEffect} from "react";
+import { useState, useEffect } from "react";
 import { StaticImage } from "gatsby-plugin-image";
 
 const leaflet = typeof window !== `undefined` ? require("react-leaflet") : null;
@@ -8,26 +8,38 @@ const isBrowser = typeof window !== "undefined";
 // markup
 const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
-useEffect(() => {
-  if (isBrowser) {
-    var prevScrollpos = window.pageYOffset;
-    window.onscroll = function () {
-      var currentScrollPos = window.pageYOffset;
-      if (prevScrollpos > currentScrollPos) {
-        if (document.documentElement.clientWidth > 900) {
-          document.getElementById("NAV_BAR").style.height = "auto";
+  useEffect(() => {
+    if (isBrowser) {
+      (function () {
+        var i,
+          e,
+          d = document,
+          s = "script";
+        i = d.createElement("script");
+        i.async = 1;
+        i.charset = "UTF-8";
+        i.src =
+          "https://cdn.curator.io/published/6146f094-8670-459a-ab4f-5281997cb455.js";
+        e = d.getElementsByTagName(s)[0];
+        e.parentNode.insertBefore(i, e);
+      })();
+      var prevScrollpos = window.pageYOffset;
+      window.onscroll = function () {
+        var currentScrollPos = window.pageYOffset;
+        if (prevScrollpos > currentScrollPos) {
+          if (document.documentElement.clientWidth > 900) {
+            document.getElementById("NAV_BAR").style.height = "auto";
+          } else {
+            document.getElementById("NAV_BAR").style.height = "3rem";
+          }
         } else {
-          document.getElementById("NAV_BAR").style.height = "3rem";
+          document.getElementById("NAV_BAR").style.height = "0px";
         }
-      } else {
-        document.getElementById("NAV_BAR").style.height = "0px";
-      }
-      prevScrollpos = currentScrollPos;
-    };
-  }
-  return () => {
-  }
-}, [])
+        prevScrollpos = currentScrollPos;
+      };
+    }
+    return () => {};
+  }, []);
 
   const cartStyle =
     "flex flex-col h-72 w-64 md:h-56 md:w-44 bg-white mt-5 mb-5  justify-start items-center shadow-lg rounded-2xl font-bold text-xs md:text-sm";
@@ -59,8 +71,7 @@ useEffect(() => {
                 setToggle(false);
               }}
               className="flex w-5 h-5 m-6 "
-            >
-            </div>
+            ></div>
           </div>
           <div className="flex flex-row items-center justify-start w-full h-20 mr-6 text-base font-bold">
             <StaticImage className="w-16 h-16 " src="../images/logo.jpeg" />
@@ -243,6 +254,12 @@ useEffect(() => {
           src="../images/icon.png"
           alt="face1"
         />
+      </div>
+      {/* اینستاگرام */}
+      <div id="curator-feed-default-feed-layout">
+        <a href="https://curator.io" target="_blank" class="crt-logo crt-tag">
+          Powered by Curator.io
+        </a>
       </div>
       {/* صفحه خدمات و آدرس */}
       {/* خدمات */}
