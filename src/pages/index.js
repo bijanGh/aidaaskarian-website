@@ -26,11 +26,14 @@ const IndexPage = () => {
         if (prevScrollpos > currentScrollPos) {
           if (document.documentElement.clientWidth > 900) {
             document.getElementById("NAV_BAR").style.height = "auto";
+            document.getElementById("SCROLL_TOP").style.display = "none";
           } else {
             document.getElementById("NAV_BAR").style.height = "3rem";
+            document.getElementById("SCROLL_TOP").style.display = "none";
           }
         } else {
           document.getElementById("NAV_BAR").style.height = "0px";
+          document.getElementById("SCROLL_TOP").style.display = "block";
         }
         prevScrollpos = currentScrollPos;
       };
@@ -224,34 +227,38 @@ const IndexPage = () => {
             />
           </div>
           <div className="flex w-full h-auto md:absolute md:justify-end">
-            <div className="flex flex-col w-full mt-10 text-right md:w-2/5 md:mt-56 mr-7 md:mr-28 2xl:mr-56 2xl:mt-64">
-              <div className="text-base font-bold md:text-3xl">
+            <div className="flex flex-col w-full mt-10 text-right md:w-2/5 md:mt-56 mr-7 md:mr-28 2xl:mr-56 2xl:mt-64 mb-14">
+              <div className="text-base font-bold md:text-3xl ">
                 کلینیک پوست و مو
               </div>
-              <p className="mt-5 ml-5 text-sm text-justify md:ml-0 md:mt-28 md:text-base">
-                متخصص پوست مو و زیبایی داشتن پوست و موی سالم همواره یکی از دغدغه
-                های انسان می باشد. به همین علت با گذشت زمان اقدامات زیبایی و
-                درمانی مختلفی با هدف بهبود ظاهر پوست و مو روی کار آمده است. بهره
-                گیری از آن ها می تواند به شما در داشتن چهره ای زیباتر و در نتیجه
-                اعتماد به نفس بالاتر کمک کند
+              <p className="mt-5 ml-5  text-sm text-justify md:ml-0 md:mt-28 md:text-base">
+                پوست یکی از مهم ترین بخش های بدن انسان است که هم از نظر زیبایی و
+                هم حفظ سلامت سایر اعضای بدن اهمیت دارد. پوست مانع از عبور راحت
+                تر میکروب ها و عفونت سایر اعضای بدن می شود. مراجعه به بهترین
+                متخصص پوست و مو راهی برای درمان مشکلات پوستی است. از سوی دیگر،
+                تزریقاتی زیبایی مانند تزریق ژل و بوتاکس باید حتماً توسط متخصص
+                حرفه ای و با تجربه انجام شود زیرا زیباسازی و جوانسازی پوست از
+                حساسیت زیادی برخوردار است و در صورتی که برند نامرغوبی استفاده
+                شود و یا تزریق در محل نامناسبی صورت گیرد می تواند آسیب های جبران
+                ناپذیری به همراه داشته باشد.
               </p>
-              <a href="#SVC" className="flex justify-end mt-6 md:mt-14 ">
-                <button className="flex items-center justify-center w-20 ml-5 text-white bg-blue-600 md:text-base md:ml-0 md:w-20 h-7 md:h-8 rounded-xl">
-                  <div>بیشتر</div>
-                </button>
-              </a>
             </div>
           </div>
         </div>
       </div>
       {/* دکمه page-up */}
-      <div className="z-10 hidden w-10 h-10 right-10 bottom-10 md:fixed ">
+      <a
+        href="#HOME"
+        id="SCROLL_TOP"
+        style={{ zIndex: "10000" }}
+        className=" fixed hidden w-10 h-10 right-10 bottom-10 "
+      >
         <StaticImage
           // className="w-10 h-10"
-          src="../images/icon.png"
+          src="../images/up_icon.png"
           alt="face1"
         />
-      </div>
+      </a>
       {/* اینستاگرام */}
       <div
         class="embedsocial-hashtag"
