@@ -10,19 +10,16 @@ const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
   useEffect(() => {
     if (isBrowser) {
-      (function () {
-        var i,
-          e,
-          d = document,
-          s = "script";
-        i = d.createElement("script");
-        i.async = 1;
-        i.charset = "UTF-8";
-        i.src =
-          "https://cdn.curator.io/published/6146f094-8670-459a-ab4f-5281997cb455.js";
-        e = d.getElementsByTagName(s)[0];
-        e.parentNode.insertBefore(i, e);
-      })();
+      (function (d, s, id) {
+        var js;
+        if (d.getElementById(id)) {
+          return;
+        }
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://embedsocial.com/cdn/ht.js";
+        d.getElementsByTagName("head")[0].appendChild(js);
+      })(document, "script", "EmbedSocialHashtagScript");
       var prevScrollpos = window.pageYOffset;
       window.onscroll = function () {
         var currentScrollPos = window.pageYOffset;
@@ -256,11 +253,10 @@ const IndexPage = () => {
         />
       </div>
       {/* اینستاگرام */}
-      <div id="curator-feed-default-feed-layout">
-        <a href="https://curator.io" target="_blank" class="crt-logo crt-tag">
-          Powered by Curator.io
-        </a>
-      </div>
+      <div
+        class="embedsocial-hashtag"
+        data-ref="dfe7072865db7f64084071b5395a249661784c13"
+      ></div>
       {/* صفحه خدمات و آدرس */}
       {/* خدمات */}
       <div className="flex flex-col w-full h-auto mt-12 md:mt-0 ">
