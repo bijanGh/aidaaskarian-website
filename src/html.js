@@ -18,6 +18,16 @@ export default function HTML(props) {
           crossOrigin="*"
         />
         <script
+          src="https://assets.juicer.io/embed.js"
+          type="text/javascript"
+        ></script>
+        <link
+          href="https://assets.juicer.io/embed.css"
+          media="all"
+          rel="stylesheet"
+          type="text/css"
+        />
+        <script
           src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
           integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
           crossOrigin="*"

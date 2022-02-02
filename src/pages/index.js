@@ -10,16 +10,6 @@ const IndexPage = () => {
   const [toggle, setToggle] = useState(false);
   useEffect(() => {
     if (isBrowser) {
-      (function (d, s, id) {
-        var js;
-        if (d.getElementById(id)) {
-          return;
-        }
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://embedsocial.com/cdn/ht.js";
-        d.getElementsByTagName("head")[0].appendChild(js);
-      })(document, "script", "EmbedSocialHashtagScript");
       var prevScrollpos = window.pageYOffset;
       window.onscroll = function () {
         var currentScrollPos = window.pageYOffset;
@@ -231,7 +221,7 @@ const IndexPage = () => {
               <div className="text-base font-bold md:text-3xl ">
                 کلینیک پوست و مو
               </div>
-              <p className="mt-5 ml-5  text-sm text-justify md:ml-0 md:mt-28 md:text-base">
+              <p className="mt-5 ml-5 text-sm text-justify md:ml-0 md:mt-28 md:text-base">
                 پوست یکی از مهم ترین بخش های بدن انسان است که هم از نظر زیبایی و
                 هم حفظ سلامت سایر اعضای بدن اهمیت دارد. پوست مانع از عبور راحت
                 تر میکروب ها و عفونت سایر اعضای بدن می شود. مراجعه به بهترین
@@ -251,7 +241,7 @@ const IndexPage = () => {
         href="#HOME"
         id="SCROLL_TOP"
         style={{ zIndex: "10000" }}
-        className=" fixed hidden w-10 h-10 right-10 bottom-10 "
+        className="fixed hidden w-10 h-10 right-10 bottom-10"
       >
         <StaticImage
           // className="w-10 h-10"
@@ -260,11 +250,16 @@ const IndexPage = () => {
         />
       </a>
       {/* اینستاگرام */}
-      <div
-        class="embedsocial-hashtag"
-        data-ref="dfe7072865db7f64084071b5395a249661784c13"
-      ></div>
-      {/* صفحه خدمات و آدرس */}
+      <ul
+        className="mx-10 juicer-feed"
+        style={{ direction: "rtl" }}
+        data-feed-id="dr-aidaaskarian"
+      >
+        <h1 class="referral">
+          <a href="https://www.juicer.io">Powered by Juicer.io</a>
+        </h1>
+      </ul>
+      ;{/* صفحه خدمات و آدرس */}
       {/* خدمات */}
       <div className="flex flex-col w-full h-auto mt-12 md:mt-0 ">
         <div
@@ -314,7 +309,6 @@ const IndexPage = () => {
         </div>
       </div>
       {/* آدرس */}
-
       <div id="CONTACT" className="flex flex-col w-full h-auto mt-8">
         <div className="flex items-center justify-center w-full h-auto text-base font-bold md:text-2xl md:mb-10 ">
           آدرس
