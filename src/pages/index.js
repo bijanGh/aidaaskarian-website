@@ -68,7 +68,7 @@ const IndexPage = () => {
             <div className="flex flex-col justify-center w-auto h-20 mr-3">
               <div>دکتر آیدا عسکریان </div>
               <div className="flex text-xs font-medium">
-                متخصص پوست مو و زیبایی
+                پزشک پوست مو و زیبایی
               </div>
             </div>
           </div>
