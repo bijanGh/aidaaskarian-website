@@ -72,7 +72,7 @@ const IndexPage = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col w-full h-auto pt-20">
+          <div className="flex flex-col w-full h-auto pt-5">
             <a
               href="#HOME"
               onClick={() => {
@@ -155,7 +155,7 @@ const IndexPage = () => {
               <div>لایه برداری</div>
             </a>
             <a
-              href="#SVC_FILLER"
+              href="#SVC_HAIR_FILLER"
               onClick={() => {
                 setToggle(false);
               }}
@@ -166,6 +166,58 @@ const IndexPage = () => {
                 src="../images/injection_icon.png"
               />
               <div>فیلر مو</div>
+            </a>
+            <a
+              href="#SVC_LIPS"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/lips_icon.png"
+              />
+              <div>تزریق ژل لب</div>
+            </a>
+            <a
+              href="#SVC_EYE_FILLER"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/drop_icon.png"
+              />
+              <div>فیلر چشم</div>
+            </a>
+            <a
+              href="#SVC_BOTOX"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/botox_icon.png"
+              />
+              <div>بوتاکس</div>
+            </a>
+            <a
+              href="#SVC_MESOTHERAPY"
+              onClick={() => {
+                setToggle(false);
+              }}
+              className="flex flex-row items-center w-full h-12 pr-16"
+            >
+              <StaticImage
+                className="w-4 h-4 ml-3"
+                src="../images/meso_icon.png"
+              />
+              <div>مزوتراپی</div>
             </a>
           </div>
         </div>
@@ -417,7 +469,7 @@ const IndexPage = () => {
       {/* خط */}
       <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
       {/* فیلر مو */}
-      <div id="SVC_FILLER" className="flex w-full h-auto">
+      <div id="SVC_HAIR_FILLER" className="flex w-full h-auto">
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
@@ -508,7 +560,7 @@ const IndexPage = () => {
       {/* خط */}
       <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
       {/* تزریق ژل لب */}
-      <div id="SVC_MICRO" className="flex w-full h-auto">
+      <div id="SVC_LIPS" className="flex w-full h-auto">
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
@@ -540,7 +592,7 @@ const IndexPage = () => {
       {/* خط */}
       <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
       {/* فیلر چشم  */}
-      <div id="SVC_PEEL" className="flex w-full h-auto">
+      <div id="SVC_EYE_FILLER" className="flex w-full h-auto">
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
@@ -568,8 +620,8 @@ const IndexPage = () => {
       </div>
       {/* خط */}
       <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
-      {/* تزریق ژل لب */}
-      <div id="SVC_MICRO" className="flex w-full h-auto">
+      {/* بوتاکس */}
+      <div id="SVC_BOTOX" className="flex w-full h-auto">
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
@@ -597,15 +649,15 @@ const IndexPage = () => {
       </div>
       {/* خط */}
       <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
-      {/* فیلر چشم  */}
-      <div id="SVC_PEEL" className="flex w-full h-auto">
+      {/* مزوتراپی  */}
+      <div id="SVC_MESOTHERAPY" className="flex w-full h-auto">
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
               className="rounded-full text-center inline-block "
               width="400"
               height="400"
-              src="../images/mezo.jpg"
+              src="../images/mesotherapy.jpg"
               alt="A dinosaur"
             />
           </div>
