@@ -505,6 +505,126 @@ const IndexPage = () => {
           </div>
         </div>
       </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* تزریق ژل لب */}
+      <div id="SVC_MICRO" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full "
+              width="400"
+              height="400"
+              src="../images/lips.jpg"
+              alt="A dinosaur"
+            />
+          </div>
+          <p className="flex flex-col ml-6 md:w-1/2 md:mr-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
+              تزریق ژل لب طبیعی
+            </div>
+            <p className="flex items-center justify-center h-auto mr-6 text-justify t md:mr-0 ">
+              در تزریق ژل لب طبیعی، لب ها از حالت و فرم اصلی خارج نخواهند شد.
+              نسبت بسیار خاصی برای آن که تزریق ژل لب، طبیعی به نظر برسد وجود
+              دارد؛ به عبارت دیگر تزریق فیلر طبیعی نباید به صورتی باشد که برای
+              عموم قابل تشخیص گردد و آنها را متوجه کند که شما تغییری در لب های
+              خود ایجاد کرده اید و در عین حال باید زیبا تر از قبل از تزریق نیز
+              باشد. لازم به ذکر است که انواع مختلف پرکننده های تزریقی و اینکه
+              کدام یک را انتخاب کنید، تأثیر متفاوتی در نتایج تزریق ژل لب خواهد
+              داشت. .مهم است که فیلر استفاده شده از قوام همان مخاط طبیعی لب
+              برخوردار باشد. در غیر این صورت طبیعی به نظر نمی رسد.
+            </p>
+          </p>
+        </div>
+      </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* فیلر چشم  */}
+      <div id="SVC_PEEL" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full text-center inline-block "
+              width="400"
+              height="400"
+              src="../images/eyes.jpg"
+              alt="A dinosaur"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-end ml-6 text-right md:w-1/2 md:mr-0 md:ml-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
+              فیلر چشم
+            </div>
+            <p className="flex items-center justify-center h-auto mr-6 text-justify md:mr-0 ">
+              از فیلر زیر چشم برای پر شدن فرورفتگی ناحیه زیر چشم استفاده می شود.
+              آنها باعث می شوند آن منطقه پرتر و روشن تر به نظر برسد و کاهش تیرگی
+              های زیر چشم می تواند باعث شود شما سر حال تر به نظر برسید. اگر فکر
+              می کنید چشمان شما خسته و فرسوده به نظر می رسد ، در صورتی که حتی
+              استراحت خوبی دارید ، ممکن است فیلر زیر چشم گزینه ی مناسبی برای شما
+              باشد
+            </p>
+          </div>
+        </div>
+      </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* تزریق ژل لب */}
+      <div id="SVC_MICRO" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full "
+              width="400"
+              height="400"
+              src="../images/Frowningline.jpg"
+              alt="A dinosaur"
+            />
+          </div>
+          <p className="flex flex-col ml-6 md:w-1/2 md:mr-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0 ">
+              بوتاکس{" "}
+            </div>
+            <p className="flex items-center justify-center h-auto mr-6 text-justify t md:mr-0 ">
+              تزریق بوتاکس از جمله روش‌های کم‌تهاجمی جوانسازی پوست است و به
+              عنوان روشی ایمن و موثر برای از بین بردن خطوط ظریف و همچنین چین و
+              چروک‌های اطراف چشم بیشترین کاربرد را دارد. البته برای رفع خطوط
+              بقیه‌ی بخش‌های صورت مثل خط اخم یا خطوط افقی پیشانی و خیلی موارد
+              دیگر هم می‌توان از طریق از بوتاکس برای برطرف کردن خطوط استفاده
+              کرد. هم چنین از بوتاکس جهت کاهش تعریق زیر بغل استفاده می شود که
+            </p>
+          </p>
+        </div>
+      </div>
+      {/* خط */}
+      <div className="flex h-0.5  w-4/5 bg-gray-300 mx-auto mt-8 items-center justify-center md:mt-6"></div>
+      {/* فیلر چشم  */}
+      <div id="SVC_PEEL" className="flex w-full h-auto">
+        <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
+          <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
+            <StaticImage
+              className="rounded-full text-center inline-block "
+              width="400"
+              height="400"
+              src="../images/mezo.jpg"
+              alt="A dinosaur"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-end ml-6 text-right md:w-1/2 md:mr-0 md:ml-28 ">
+            <div className="flex mt-6 mb-12 mr-10 text-base font-bold md:text-2xl md:mt-0">
+              مزوتراپی لاغری (موضعی)
+            </div>
+            <p className="flex items-center justify-center h-auto mr-6 text-justify md:mr-0 ">
+              رفع سلولیت و لاغری موضعی، این روز ها تعداد زیادی از مراجعه کننده
+              ها اکثرا مشکلاتشون چربی های موضعی هست که با ورزش و رژیم غذایی
+              تغییر چندانی نمیکنه و اون موضع چربی حالت سفت و ثابتی به خودش گرفته
+              و همچنین وجود سلولیت های جاهای مختلف بدن که برای مراجعه کنندگان
+              بسیار آزاردهنده هست. مزوتراپی لاغری معمولا در هر موضع بین ۴-۵ جلسه
+              با توجه به حجم توده چربی انجام میشه و به فاصله هر دو هفته یکبار
+              تزریقات انجام میگیره .
+            </p>
+          </div>
+        </div>
+      </div>
       {/* footer */}
       <div className="flex w-full h-12"></div>
     </main>
