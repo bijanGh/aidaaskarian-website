@@ -350,7 +350,7 @@ const IndexPage = () => {
             <div>لایه برداری</div>
           </a>
 
-          <a href="#SVC_FILLER" className={cartStyle}>
+          <a href="#SVC_HAIR_FILLER" className={cartStyle}>
             <StaticImage
               className={cartImageStyle}
               src="../images/face5.png"

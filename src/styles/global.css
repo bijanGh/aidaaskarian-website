@@ -16,22 +16,24 @@ body {
   }
 }
 @media screen and (min-width: 900px) {
-  #SVC_FILLER,
+  #SVC_HAIR_FILLER,
+  #SVC_EYE_FILLER,
+  #SVC_MESOTHERAPY,
   #SVC_PEEL {
     direction: rtl;
   }
-  .bigNav{
-  display:flex !important;
-  flex-direction: row;
-  justify-content: space-around;
-  width: 60%;
-  height: 100%;
-}
+  .bigNav {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 60%;
+    height: 100%;
+  }
 }
 p {
   direction: rtl;
 }
 
-.bigNav{
-  display:none;
+.bigNav {
+  display: none;
 }
