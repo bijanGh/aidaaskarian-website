@@ -37,3 +37,7 @@ p {
 .bigNav {
   display: none;
 }
+
+.rtl{
+  direction: rtl;
+}

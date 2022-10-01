@@ -28,7 +28,7 @@ const IndexPage = () => {
         prevScrollpos = currentScrollPos;
       };
     }
-    return () => {};
+    return () => { };
   }, []);
 
   const cartStyle =
@@ -50,9 +50,8 @@ const IndexPage = () => {
         style={{
           zIndex: 10001,
         }}
-        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
-          toggle ? "w-2/3" : "w-0"
-        }`}
+        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${toggle ? "w-2/3" : "w-0"
+          }`}
       >
         <div className="flex flex-col w-full h-screen ">
           <div className="flex justify-end w-full h-20">
@@ -265,7 +264,7 @@ const IndexPage = () => {
               height="550"
               src="../images/doctor.png"
               alt="doctor"
-              // layout="constrained"
+            // layout="constrained"
             />
           </div>
           <div className="flex w-full h-auto md:absolute md:justify-end">
@@ -284,6 +283,10 @@ const IndexPage = () => {
                 شود و یا تزریق در محل نامناسبی صورت گیرد می تواند آسیب های جبران
                 ناپذیری به همراه داشته باشد.
               </p>
+              <div className="flex flex-row justify-start w-full px-2 pt-6 rtl ">
+                <a href="https://shiva-medicare.vercel.app/register/61c5b4c009063ddd4e67df86" className="px-4 py-2 mx-2 text-white duration-300 bg-blue-500 rounded-lg hover:bg-blue-600">دریافت نوبت اینترنتی</a>
+                <a href="#CONTACT" className="px-4 py-2 mx-2 text-white duration-300 bg-gray-600 rounded-lg opacity-80 hover:bg-gray-700">راه های ارتباطی </a>
+              </div>
             </div>
           </div>
         </div>
@@ -370,7 +373,7 @@ const IndexPage = () => {
             {isBrowser ? (
               <leaflet.MapContainer
                 className="w-11/12 h-56"
-                center={[32.627831, 51.671395]}
+                center={[29.6402645111084, 52.4733467102050]}
                 zoom={14}
                 scrollWheelZoom={false}
               >
@@ -378,7 +381,7 @@ const IndexPage = () => {
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-                <leaflet.Marker position={[32.627831, 51.671395]}>
+                <leaflet.Marker position={[29.6402645111084, 52.4733467102050]}>
                   <leaflet.Popup>
                     Clinic is <br /> Here.
                   </leaflet.Popup>
@@ -395,10 +398,10 @@ const IndexPage = () => {
                 src="../images/location_icon.png"
               />
               <div>
-                خیابان شیخ صدوق شمالی, ساختمان تک نگین طبقه دوم، واحد دوم
+                شیراز.خیابان قدوسی غربی ابتدای کوچه 12
               </div>
             </div>
-            <div className="flex flex-row mt-2">
+            {/* <div className="flex flex-row mt-2">
               <StaticImage
                 className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/telephone_icon.png"
@@ -406,7 +409,7 @@ const IndexPage = () => {
               <div style={{ direction: "ltr" }} href="tel:03136642629">
                 031-36642629
               </div>
-            </div>
+            </div> */}
             <div className="flex flex-row mt-2">
               <StaticImage
                 className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
@@ -596,7 +599,7 @@ const IndexPage = () => {
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
-              className="rounded-full text-center inline-block "
+              className="inline-block text-center rounded-full "
               width="400"
               height="400"
               src="../images/eyes.jpg"
@@ -654,7 +657,7 @@ const IndexPage = () => {
         <div className="flex flex-col items-center justify-center w-full h-auto mt-16 md:flex-row ">
           <div className="flex items-center justify-center w-4/5 h-auto md:w-1/2">
             <StaticImage
-              className="rounded-full text-center inline-block "
+              className="inline-block text-center rounded-full "
               width="400"
               height="400"
               src="../images/mesotherapy.jpg"
