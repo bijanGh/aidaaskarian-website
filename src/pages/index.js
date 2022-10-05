@@ -284,7 +284,7 @@ const IndexPage = () => {
                 ناپذیری به همراه داشته باشد.
               </p>
               <div className="flex flex-row justify-start w-full px-2 pt-6 rtl ">
-                <a href="https://shiva-medicare.vercel.app/register/61c5b4c009063ddd4e67df86" className="px-4 py-2 mx-2 text-white duration-300 bg-blue-500 rounded-lg hover:bg-blue-600">دریافت نوبت اینترنتی</a>
+                {process.env.NODE_ENV === 'development' && <a href="https://shiva-medicare.vercel.app/register/61c5b4c009063ddd4e67df86" className="px-4 py-2 mx-2 text-white duration-300 bg-blue-500 rounded-lg hover:bg-blue-600">دریافت نوبت اینترنتی</a>}
                 <a href="#CONTACT" className="px-4 py-2 mx-2 text-white duration-300 bg-gray-600 rounded-lg opacity-80 hover:bg-gray-700">راه های ارتباطی </a>
               </div>
             </div>
