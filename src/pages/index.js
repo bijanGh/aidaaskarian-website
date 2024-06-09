@@ -28,7 +28,7 @@ const IndexPage = () => {
         prevScrollpos = currentScrollPos;
       };
     }
-    return () => { };
+    return () => {};
   }, []);
 
   const cartStyle =
@@ -50,8 +50,9 @@ const IndexPage = () => {
         style={{
           zIndex: 10001,
         }}
-        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${toggle ? "w-2/3" : "w-0"
-          }`}
+        className={`md:hidden transition-all overflow-hidden fixed h-screen  bg-white flex-row shadow-2xl ${
+          toggle ? "w-2/3" : "w-0"
+        }`}
       >
         <div className="flex flex-col w-full h-screen ">
           <div className="flex justify-end w-full h-20">
@@ -264,7 +265,7 @@ const IndexPage = () => {
               height="550"
               src="../images/doctor.png"
               alt="doctor"
-            // layout="constrained"
+              // layout="constrained"
             />
           </div>
           <div className="flex w-full h-auto md:absolute md:justify-end">
@@ -306,7 +307,7 @@ const IndexPage = () => {
       </a>
       {/* اینستاگرام */}
       <ul
-        className="mx-10 juicer-feed"
+        className="max-h-screen mx-10 juicer-feed"
         style={{ direction: "rtl" }}
         data-feed-id="dr-aidaaskarian"
       >
@@ -373,7 +374,7 @@ const IndexPage = () => {
             {isBrowser ? (
               <leaflet.MapContainer
                 className="w-11/12 h-56"
-                center={[29.6402645111084, 52.4733467102050]}
+                center={[29.6676769, 52.4768628]}
                 zoom={14}
                 scrollWheelZoom={false}
               >
@@ -381,7 +382,7 @@ const IndexPage = () => {
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-                <leaflet.Marker position={[29.6402645111084, 52.4733467102050]}>
+                <leaflet.Marker position={[29.6676769, 52.4768628]}>
                   <leaflet.Popup>
                     Clinic is <br /> Here.
                   </leaflet.Popup>
@@ -392,13 +393,14 @@ const IndexPage = () => {
             )}
           </div>
           <p className="flex flex-col items-start justify-center w-full h-auto mb-5 text-right md:h-48 md:w-1/2">
-            <div className="flex flex-row mt-2 ml-5">
+            <div className="flex flex-row w-full mt-2 ml-5">
               <StaticImage
                 className="w-6 h-6 ml-3 mr-5 md:ml-5 md:mr-36 "
                 src="../images/location_icon.png"
               />
-              <div>
-                شیراز.خیابان قدوسی غربی ابتدای کوچه 12
+              <div className="w-10/12">
+                شیراز، میدان قصرالدشت به سمت پل معالی آباد، بلوار میرزای شیرازی
+                شرقی، بین کوچه 20 و 22 ساختمان پزشکان شاهد، طبقه سوم، واحد 302
               </div>
             </div>
             {/* <div className="flex flex-row mt-2">
